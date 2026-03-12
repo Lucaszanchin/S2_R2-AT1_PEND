@@ -18,8 +18,18 @@ botao.addEventListener("click", function () {
     let item = document.createElement("li")
 
     item.textContent = texto
+    
+    let btnExcluir = document.createElement("button")
+    btnExcluir.classList.add("btn", "btn-danger", "btn-sm")
+    btnExcluir.innerText = "Excluir"
 
-    item.classList.add("list-group-item")
+    btnExcluir.addEventListener("click", function(){
+        item.remove()
+    })
+
+    item.appendChild(btnExcluir)
+
+   item.classList.add("list-group-item", "d-flex", "justify-content-between", "align-items-center")
 
     lista.appendChild(item)
 
