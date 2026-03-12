@@ -1,7 +1,22 @@
 let botao = document.getElementById("btnAdicionar")
-let text = document.getElementById("texto")
+let input = document.getElementById("inputItem")
+let lista = document.getElementById("lista")
 
 botao.addEventListener("click", function () {
 
-    mensagem.textContent = "Texto alterado com Java Script!"
+    let texto = input.value
+
+    if (texto === "") {
+        return
+    }
+
+    let item = document.createElement("li")
+
+    item.textContent = texto
+
+    item.classList.add("list-group-item")
+
+    lista.appendChild(item)
+
+    input.value = ""
 })
