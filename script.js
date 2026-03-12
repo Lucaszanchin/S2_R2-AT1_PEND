@@ -9,32 +9,54 @@ botao.addEventListener("click", function () {
 
     if (texto === "") {
 
-        mensagem.textContent = "Insira Alguma Coisa"
+        mensagem.textContent = "Insira Alguma Tarefa"
         mensagem.className = "alert alert-danger"
-
         return
     }
 
     let item = document.createElement("li")
+    item.classList.add("list-group-item", "d-flex", "justify-content-between", "align-items-center")
 
-    item.textContent = texto
-    
+    let checkbox = document.createElement("input")
+    checkbox.type = "checkbox"
+    checkbox.classList.add("form-check-input", "me-2")
+
+    let span = document.createElement("span")
+    span.textContent = texto
+
+    checkbox.addEventListener("change", function(){
+
+        if(checkbox.checked){
+            span.style.textDecoration = "line-through"
+            span.style.opacity = "0.6"
+
+        } else {
+            span.style.textDecoration = "none"
+            span.style.opacity = "1"
+        }
+
+    })
+
     let btnExcluir = document.createElement("button")
+    btnExcluir.textContent = "Remover"
     btnExcluir.classList.add("btn", "btn-danger", "btn-sm")
-    btnExcluir.innerText = "Excluir"
 
     btnExcluir.addEventListener("click", function(){
         item.remove()
     })
 
-    item.appendChild(btnExcluir)
+    let div = document.createElement("div")
+    div.appendChild(checkbox)
+    div.appendChild(span)
 
-   item.classList.add("list-group-item", "d-flex", "justify-content-between", "align-items-center")
+    item.appendChild(div)
+    item.appendChild(btnExcluir)
 
     lista.appendChild(item)
 
     input.value = ""
 
-    mensagem.textContent = "Item Adicionado com Sucesso!"
+    mensagem.textContent = "Tarefa Adicionada com Sucesso!"
     mensagem.className = "alert alert-success"
+
 })
